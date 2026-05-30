@@ -20,9 +20,16 @@ void solve() {
         cin>>arr[i];
     }
     for(auto x : arr) {
-        cout<<x<<" ";
+        if(x == 0){
+            cout<<x<<" ";
+        }
     }
     
+    for(auto x : arr) {
+        if(x == 1){
+            cout<<x<<" ";
+        }
+    }
 }
 
 signed main() {
@@ -30,6 +37,9 @@ signed main() {
     cin.tie(NULL);
     int t;
      cin >> t;
-    while (t--) solve();
+    while (t--) { 
+        solve();
+        cout<<endl;
+    }
     return 0;
 }
