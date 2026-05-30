@@ -1,0 +1,81 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "C++: Build",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-std=c++17",
+        "-O2",
+        "-o",
+        "C:/data/code/build/cpp/${fileBasenameNoExtension}.exe",
+        "${file}"
+      ],
+      "options": {
+        "shell": {
+          "executable": "cmd.exe",
+          "args": ["/d", "/c"]
+        }
+      },
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "silent", "panel": "shared" },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "C++: Run with Input",
+      "type": "shell",
+      "command": "C:/data/code/build/cpp/${fileBasenameNoExtension}.exe < C:/data/code/input.txt > C:/data/code/output.txt 2>&1",
+      "dependsOn": "C++: Build",
+      "options": {
+        "shell": {
+          "executable": "cmd.exe",
+          "args": ["/d", "/c"]
+        }
+      },
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "focus": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Java: Compile",
+      "type": "shell",
+      "command": "javac",
+      "args": [
+        "-d", "C:/data/code/build/java",
+        "${file}"
+      ],
+      "options": {
+        "shell": {
+          "executable": "cmd.exe",
+          "args": ["/d", "/c"]
+        }
+      },
+      "group": "build",
+      "presentation": { "reveal": "silent", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+    "label": "Java: Compile",
+    "type": "shell",
+    "command": "cmd.exe",
+    "args": [
+      "/d", "/c",
+      "del /Q C:/data/code/build/java/*.class 2>nul & javac -d C:/data/code/build/java ${file}"
+    ],
+    "options": {
+      "shell": {
+        "executable": "cmd.exe",
+        "args": ["/d", "/c"]
+      }
+    },
+    "group": "build",
+    "presentation": { "reveal": "silent", "panel": "shared" },
+    "problemMatcher": []
+  },
+  ]
+}

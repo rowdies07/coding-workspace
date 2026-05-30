@@ -1,0 +1,24 @@
+{
+  "editor.suggestSelection": "first",
+  "editor.quickSuggestions": { "other": true, "comments": false, "strings": false },
+  "editor.parameterHints.enabled": true,
+  "editor.inlineSuggest.enabled": false,
+  "github.copilot.enable": {
+    "*": true,
+    "markdown": false,
+    "scminput": false
+  },
+  "editor.fontSize": 14,
+  "editor.tabSize": 4,
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 300,
+  "files.hotExit": "off",
+  "C_Cpp.intelliSenseEngine": "default",
+  "code-runner.runInTerminal": false,
+  "code-runner.saveFileBeforeRun": true,
+  "java.server.launchMode": "Standard",
+  "java.trace.server": "off",
+  "redhat.telemetry.enabled": false,
+  "workbench.editor.revealIfOpen": true,
+  "workbench.editor.openSideBySideDirection": "right"
+}
