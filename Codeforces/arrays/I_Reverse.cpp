@@ -3,12 +3,21 @@ using namespace std;
 
 int main() {
     int n;
-    int arr[n];
     cin>>n;
+    int arr[n];
     for(int i = 0; i < n; i++) {
         cin>>arr[i];
     }
-    for(int i = n-1; i >= 0; i--) {
-        cout<<arr[i]<<" ";
+    int i = 0; 
+    int j = n-1;
+    while(i < j) {
+        arr[i] += arr[j];
+        arr[j] = arr[i]-arr[j];
+        arr[i] -= arr[j];
+        i++;
+        j--;
     }
+
+    for(auto x : arr)
+        cout<<x<<" ";
 }

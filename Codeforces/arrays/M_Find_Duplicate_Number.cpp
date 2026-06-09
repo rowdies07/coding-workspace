@@ -14,20 +14,20 @@ const int MOD = 1e9 + 7;
 
 void solve() {
     int n;
-    cin>>n;
+    cin >> n;
     int arr[n];
+    
     for(int i = 0; i < n; i++) {
         cin>>arr[i];
     }
-    for(int i = 0; i < n; i++) {
-        for(int j = i+1; j < n; j++) {
-            if(arr[i] == arr[j]){
-                cout<<arr[i];
-                return;
-            }
-        }
+    int x = 0;
+    for(auto p : arr) {
+        x^=p;
     }
-
+    for(int i = 0; i < n-1; i++) {
+        x^=i;
+    }
+    cout<<x;
 }
 
 signed main() {

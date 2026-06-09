@@ -20,9 +20,7 @@ void solve() {
         cin>>arr[i];
     }
     for(int i = 1; i < n; i+=2) {
-        int temp = arr[i-1];
-        arr[i-1] = arr[i];
-        arr[i] = temp;
+        swap(arr[i], arr[i-1]);
     }
     for(auto x: arr) {
         cout<<x<<" ";

@@ -1,0 +1,40 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+#define int long long
+
+void solve() {
+    int n, q;
+    cin>>n>>q;
+    int arr[n];
+    for(int i = 0; i < n; i++) {
+        cin>>arr[i];
+    }
+    int prefixSum[n];
+    int sum = 0;
+    for(int i = 0; i < n; i++) {
+        sum += pow(arr[i], 2);
+        prefixSum[i] = sum;
+    }
+    while(q--) {
+        int l, r;
+        cin>>l>>r;
+        l--;r--;
+        if(l == 0)
+            cout<<prefixSum[r]<<endl;
+        else    
+            cout<<prefixSum[r]- prefixSum[l-1]<<endl;
+    }
+}
+
+signed main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int t = 1;
+    // cin >> t;
+    while (t--) {
+        solve();
+        // cout <<endl;
+    }
+    return 0;
+}
